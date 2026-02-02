@@ -1,0 +1,102 @@
+<div class="user-body">
+
+  <div class="usercontainer">
+    <div class="profile-card">
+      <div class="cover-image"></div>
+
+      <div class="profile-content">
+        <div class="avatar-section">
+          <div class="avatar">👤</div>
+          <button class="edit-btn" id="editBtn" >
+            ✏️
+          </button>
+        </div>
+
+        <form id="profileForm">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input
+              type="text"
+              class="form-input"
+              id="name"
+              [value]="userdetails().name"
+              disabled
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">📧 Email</label>
+            <input
+              type="email"
+              class="form-input"
+              id="email"
+              [value]="userdetails().email"
+              disabled
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">📱 Phone Number</label>
+            <input
+              type="tel"
+              class="form-input"
+              id="phone"
+              [value]="userdetails().mobileNo"
+              disabled
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">📍 Address</label>
+            <textarea class="form-input" id="address" disabled>
+Flat 301, Shiv Apartment, Sector 12, Ghaziabad, UP 201001</textarea
+            >
+          </div>
+
+          <div class="action-buttons hidden" id="actionButtons">
+            <button
+              type="button"
+              class="btn btn-primary"
+              
+            >
+              💾 Save Changes
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              
+            >
+              ❌ Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info">
+          <h3>Total Orders</h3>
+          <p>24</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">❤️</div>
+        <div class="stat-info">
+          <h3>Wishlist Items</h3>
+          <p>12</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-info">
+          <h3>Member Since</h3>
+          <p>{{createdDate()}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

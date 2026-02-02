@@ -1,0 +1,92 @@
+
+    <div class="container">
+        <div class="page-nav">
+            <button class="nav-btn active">Product Detail</button>
+            <button class="nav-btn" (click)="showPage()">Shopping Cart</button>
+        </div>
+
+
+        <!-- Product Detail Page -->
+         @if (product$ | async; as product){
+ <div id="productPage" class="page active">
+            <div class="product-detail">
+                <div class="product-images">
+                    <div class="main-image">
+                        🎧
+                        <div class="image-badge">{{product.discountPercent}}% OFF</div>
+                    </div>
+                    <div class="thumbnail-container">
+                        <div class="thumbnail active">🎧</div>
+                        <div class="thumbnail">🎵</div>
+                        <div class="thumbnail">📦</div>
+                        <div class="thumbnail">✨</div>
+                    </div>
+                </div>
+
+                <div class="product-details-info">
+                    <div class="product-category-tag">{{product.categoryName}}</div>
+                    <h1 class="product-name">{{product.title}}</h1>
+                    
+                    <div class="rating-section">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">{{product.rating}} ({{product.rating}} reviews)</span>
+                    </div>
+
+                    <div class="price-section">
+                        <div class="current-price">{{product.sellingPrice | currency}}</div>
+                        <div class="original-price">{{product.price | currency}}</div>
+                        <div class="discount-badge">{{product.discountPercent}}% OFF</div>
+                    </div>
+
+                    <p class="product-description">
+                       {{product.description}}
+                    </p>
+
+                    <div class="color-selector">
+                        <div class="selector-label">Color:</div>
+                        <div class="options">
+                            <div class="color-option selected" style="background: #333;"></div>
+                            <div class="color-option" style="background: #667eea;"></div>
+                            <div class="color-option" style="background: #e74c3c;"></div>
+                            <div class="color-option" style="background: #27ae60;"></div>
+                        </div>
+                    </div>
+
+                    <div class="size-selector">
+                        <div class="selector-label">Size:</div>
+                        <div class="options">
+                            <div class="option">Small</div>
+                            <div class="option selected">Medium</div>
+                            <div class="option">Large</div>
+                        </div>
+                    </div>
+
+                    <div class="quantity-selector">
+                        <div class="selector-label">Quantity:</div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" (click)="decrement()">-</button>
+                            <div class="qty-display" id="quantity">{{quantity$()}}</div>
+                            <button class="qty-btn" (click)="increment()">+</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" (click)="addToCartHandler(product)">Add to Cart</button>
+                        <button class="btn-secondary">♡</button>
+                    </div>
+
+                    <div class="features-list">
+                        <div class="feature-item">✓ Free shipping on orders over</div>
+                        <div class="feature-item">✓ 30-day money-back guarantee</div>
+                        <div class="feature-item">✓ 2-year warranty included</div>
+                        <div class="feature-item">✓ 24/7 customer support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+         } @else {
+  <p>Loading product...</p>
+}
+       
+    </div>
+

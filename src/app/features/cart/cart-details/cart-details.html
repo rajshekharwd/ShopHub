@@ -1,0 +1,60 @@
+ <div class="container">
+
+
+        <div id="cartPage" class="page">
+            <div class="cart-page">
+                <div class="cart-items">
+                     @for(item of cartItems$ | async; track item.productId) {
+                    <div class="cart-item">
+                        <div class="item-image">🎧</div>
+                        <div class="item-details">
+                            <div class="item-name">{{item.name}}</div>
+                            <div class="item-specs">Color: Black | Size: Medium</div>
+                            <div class="item-price">{{item.price | currency}}</div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="remove-btn" (click)="removeItem(item)">Remove</button>
+                            <div class="quantity-controls">
+                                <button class="qty-btn"(click)="decrement(item)">-</button>
+                                <div class="qty-display">{{item.quantity}}</div>
+                                <button class="qty-btn" (click)="increment(item)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+                    
+                </div>
+
+                <div class="cart-summary">
+                    <h2 class="summary-title">Order Summary</h2>
+                    
+                    <div class="summary-row">
+                        <span>Subtotal </span>
+                       
+                     <span>{{ subtotal$ | async | currency }}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax</span>
+
+                        <span>{{tax$ | async | currency}}</span>
+                    </div>
+
+                    <div class="promo-code">
+                        <input type="text" class="promo-input" placeholder="Promo code">
+                        <button class="promo-btn">Apply</button>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span>{{totalAmount | async | currency}}</span>
+                    </div>
+
+                    <button class="checkout-btn" (click)="checkout()">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>

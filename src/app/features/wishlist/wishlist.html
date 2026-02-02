@@ -1,0 +1,44 @@
+
+
+<div class="wishlist-page">
+<div class="container">
+        <div class="page-header">
+            <h1>❤️ My Wishlist</h1>
+            <p id="itemCount">{{selectWishlistCount |async}} items saved</p>
+        </div>
+
+        <div class="wishlist-grid" id="wishlistGrid">
+            @for(item of wishlistItems$ | async; track item){
+            <div class="product-card" data-id="1">
+                <div class="product-image">
+                    🎧
+                    <button class="remove-btn" (click)="remove(item)">❌</button>
+                </div>
+                <span class="product-badge">Sale</span>
+                <div class="product-info">
+                    <h3 class="product-title">{{item.title}}</h3>
+                    <div class="product-price">₹{{item.sellingPrice}}</div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" (click)="addToCart(item)">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        }
+           
+        </div>
+
+   @if ((selectWishlistCount | async) === 0) {
+  <div class="empty-wishlist">
+    <div class="empty-wishlist-icon">💔</div>
+    <h2>Your Wishlist is Empty</h2>
+    <p>Start adding products you love to your wishlist!</p>
+    <div (click)="showPage()" class="btn-large">🛍️ Continue Shopping</div>
+  </div>
+}
+
+       
+    </div>
+
+</div>
+    
+
